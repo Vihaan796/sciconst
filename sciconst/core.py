@@ -41,6 +41,7 @@ def get_records(category: str = "All") -> list[dict]:
                             "name": name,
                             "value": float(val),
                             "unit": "dimensionless",
+                            "uncertainty": 0.0,
                             "search_key": name.lower(),
                         })
 
@@ -53,19 +54,21 @@ def get_records(category: str = "All") -> list[dict]:
                     "name": name,
                     "value": float(val.evalf()),
                     "unit": "dimensionless",
+                    "uncertainty": 0.0,
                     "search_key": name.lower(),
                 })
 
     if cat in ("all", "physics"):
         import scipy.constants
 
-        for name, (val, unit, _) in scipy.constants.physical_constants.items():
+        for name, (val, unit, unc) in scipy.constants.physical_constants.items():
             records.append({
                 "category": "Physics",
                 "library": "scipy.codata",
                 "name": name,
                 "value": float(val),
                 "unit": unit,
+                "uncertainty": float(unc),
                 "search_key": name.lower(),
             })
 
@@ -82,6 +85,7 @@ def get_records(category: str = "All") -> list[dict]:
                     "name": label,
                     "value": float(val.value),
                     "unit": str(val.unit),
+                    "uncertainty": float(val.uncertainty.value),
                     "search_key": label.lower(),
                 })
 
@@ -98,6 +102,7 @@ def get_records(category: str = "All") -> list[dict]:
                 "name": label,
                 "value": float(el.mass),
                 "unit": "u (Da)",
+                "uncertainty": 0.0,
                 "search_key": f"{el.number} {el.symbol.lower()} {el.name.lower()}",
             })
 
@@ -138,3 +143,11 @@ def val(query: str, category: str = "All") -> float:
     if not matches:
         raise ValueError(f"No constant found matching '{query}'")
     return matches[0]["value"]
+
+
+def info(query: str, category: str = "All") -> dict:
+    """Return value, unit, uncertainty, and metadata for the top matching constant."""
+    matches = search(query, category=category, limit=1)
+    if not matches:
+        raise ValueError(f"No constant found matching '{query}'")
+    return {k: v for k, v in matches[0].items() if k != "search_key"}
