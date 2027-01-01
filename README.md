@@ -20,6 +20,8 @@ pip install sciconst
 sc "speed of light"
 sc planck -c phys -n 3
 sc 79 -c chem -r
+sc "speed of light" -u km/s     # Convert output to another unit
+sc                              # Launch interactive REPL mode
 ```
 
 To view all CLI options:
@@ -34,5 +36,10 @@ sc --help
 import sciconst
 
 c = sciconst.val("speed of light")
+data = sciconst.info("planck")  # Returns value, unit, uncertainty, and source library
+sciconst.show("hubble", category="astro", limit=5)
+```
+
+
 sciconst.show("hubble", category="astro", limit=5)
 ```
