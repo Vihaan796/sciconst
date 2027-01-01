@@ -8,3 +8,7 @@
 
 ```bash
 pip install sciconst
+```
+[![PyPI version](https://shields.io)](https://pypi.org)
+[![Python versions](https://shields.io)](https://pypi.org)
+[![License: MIT](https://shields.io)](LICENSE)
