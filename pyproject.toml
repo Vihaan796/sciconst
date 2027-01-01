@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "sciconst"
-version = "0.3.4"
+version = "0.3.5"
 description = "Fast CLI and Python lookup for physics, astronomy, math, and periodic table constants."
 readme = "README.md"
 license = {text = "MIT"}
