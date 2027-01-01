@@ -85,7 +85,7 @@ def get_records(category: str = "All") -> list[dict]:
                     "name": label,
                     "value": float(val.value),
                     "unit": str(val.unit),
-                    "uncertainty": float(val.uncertainty.value),
+                    "uncertainty": float(val.uncertainty or 0.0),
                     "search_key": label.lower(),
                 })
 
